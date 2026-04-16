@@ -1,0 +1,58 @@
+﻿@page "/lista"
+@rendermode InteractiveServer
+<h3>Listas de números</h3>
+
+<div class="mb-3">
+    <label>Número 1</label>
+    <input type="number" class="form-control" @bind="numero1" />
+</div>
+
+<div class="mb-3">
+    <label>Número 2</label>
+    <input type="number" class="form-control" @bind="numero2" />
+</div>
+
+<button class="btn btn-primary" @onclick="Calcular">Calcular</button>
+
+<div class="row mt-4">
+    <div class="col">
+        <h4>Pares</h4>
+        @foreach (var num in pares)
+        {
+            <div class="bg-light p-2 mb-1">@num</div>
+        }
+    </div>
+
+    <div class="col">
+        <h4>Impares</h4>
+        @foreach (var num in impares)
+        {
+            <div class="bg-light p-2 mb-1">@num</div>
+        }
+    </div>
+</div>
+
+@code {
+    private int numero1;
+    private int numero2;
+
+    private List<int> pares = new();
+    private List<int> impares = new();
+
+    private void Calcular()
+    {
+        pares.Clear();
+        impares.Clear();
+
+        int inicio = Math.Min(numero1, numero2);
+        int fin = Math.Max(numero1, numero2);
+
+        for (int i = inicio; i <= fin; i++)
+        {
+            if (i % 2 == 0)
+                pares.Add(i);
+            else
+                impares.Add(i);
+        }
+    }
+}
